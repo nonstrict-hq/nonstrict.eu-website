@@ -70,7 +70,7 @@ For per-category log levels and more, see the API reference: [Swift](https://non
 
 ## Signals
 
-Signals let you know about events you might want to act on while the recording still continues. For example a disconnected microphone or disk space running low. Based on the use case of your app you decide how you react to them.
+Signals let you know about conditions you might want to act on during a recording. For example a disconnected microphone or disk space running low. Based on the use case of your app you decide how you react to them, and whether the recording continues.
 
 | Signal | Raised when |
 |--------|-------------|
@@ -78,8 +78,11 @@ Signals let you know about events you might want to act on while the recording s
 | `muted` | A microphone is muted |
 | `noAudio` | Only silence was received for the last 10 seconds |
 | `lowDiskSpace` | Free disk space dropped below 150 MB |
+| `insufficientDiskSpace` | Free disk space dropped below 100 MB, too little to keep recording safely |
 
 Your handler receives all signals that are active at that moment, every time that list changes. A signal stays in the list for as long as its condition holds, an empty list means everything is fine again.
+
+The handler also decides whether the recording continues: return `.continueRecording` (`'continue'` in Electron) to keep recording or `.abortRecording` (`'abort'`) to end it through the abort handler. Return right away; to ask the user first, keep recording and call `stop()` once they decided. Without a handler, or when your Electron `onSignalsChanged` returns nothing, the recording is aborted on `disconnected` and `insufficientDiskSpace` and continues on all other signals.
 
 ::: code-group
 ```swift [Swift]
@@ -96,10 +99,12 @@ let recorder = RKRecorder(
             case .muted:        "Your microphone is muted."
             case .noAudio:      "We don't hear anything from your microphone."
             case .lowDiskSpace: "Your disk is almost full."
+            case .insufficientDiskSpace: "Your disk is full, the recording was stopped."
             @unknown default:   "Something is off with your recording."
             }
         }
         Task { @MainActor in showWarnings(warnings) }
+        return signals.contains { $0.kind == .insufficientDiskSpace } ? .abortRecording : .continueRecording
     }
 )
 ```
@@ -111,7 +116,7 @@ const recorder = await recordkit.createRecorder({
     ]
 })
 
-recorder.on('signals', (signals) => {
+recorder.onSignalsChanged = (signals) => {
     // All active signals, an empty array means everything is fine again
     showWarnings(signals.map((signal) => {
         switch (signal.kind) {
@@ -119,9 +124,12 @@ recorder.on('signals', (signals) => {
             case 'muted':        return 'Your microphone is muted.'
             case 'noAudio':      return "We don't hear anything from your microphone."
             case 'lowDiskSpace': return 'Your disk is almost full.'
+            case 'insufficientDiskSpace': return 'Your disk is full, the recording was stopped.'
+            default:             return 'Something is off with your recording.'
         }
     }))
-})
+    return signals.some((signal) => signal.kind === 'insufficientDiskSpace') ? 'abort' : 'continue'
+}
 ```
 :::
 
