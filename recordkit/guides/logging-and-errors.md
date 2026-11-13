@@ -77,6 +77,7 @@ Signals let you know about conditions you might want to act on during a recordin
 | `disconnected` | A recorded microphone became unavailable |
 | `muted` | A microphone is muted |
 | `noAudio` | Only silence was received for the last 10 seconds |
+| `applicationClosed` | An app you record the audio of was quit |
 | `lowDiskSpace` | Free disk space dropped below 150 MB |
 | `insufficientDiskSpace` | Free disk space dropped below 100 MB, too little to keep recording safely |
 
@@ -98,6 +99,7 @@ let recorder = RKRecorder(
             case .disconnected: "Your microphone is disconnected."
             case .muted:        "Your microphone is muted."
             case .noAudio:      "We don't hear anything from your microphone."
+            case .applicationClosed: "The app you're recording was closed."
             case .lowDiskSpace: "Your disk is almost full."
             case .insufficientDiskSpace: "Your disk is full, the recording was stopped."
             @unknown default:   "Something is off with your recording."
@@ -123,6 +125,7 @@ recorder.onSignalsChanged = (signals) => {
             case 'disconnected': return 'Your microphone is disconnected.'
             case 'muted':        return 'Your microphone is muted.'
             case 'noAudio':      return "We don't hear anything from your microphone."
+            case 'applicationClosed': return "The app you're recording was closed."
             case 'lowDiskSpace': return 'Your disk is almost full.'
             case 'insufficientDiskSpace': return 'Your disk is full, the recording was stopped.'
             default:             return 'Something is off with your recording.'
@@ -134,7 +137,7 @@ recorder.onSignalsChanged = (signals) => {
 :::
 
 ::: tip No audio from system audio
-System audio is silent whenever nothing is playing, so whether `noAudio` for system audio is worth a warning depends on what your app records.
+System audio is silent whenever nothing is playing, so whether `noAudio` for system audio is worth a warning depends on what your app records. When you record specific apps, `applicationClosed` tells you one of them was quit, `noAudio` isn't raised while it is.
 :::
 
 See the API reference: [Swift](https://nonstrict.eu/recordkit/api/swift/documentation/recordkit/rkrecorder/signal) | [Electron](https://nonstrict.eu/recordkit/api/electron/interfaces/Signal.html)

@@ -200,6 +200,8 @@ const recorder = await recordkit.createRecorder({
 ```
 :::
 
+With the Core Audio backend an excluded app stays excluded when it's quit and opened again during the recording.
+
 ### Record Specific Apps
 
 Use include mode when you want audio from selected apps only, for example Zoom.
@@ -237,3 +239,5 @@ const recorder = await recordkit.createRecorder({
 ::: tip
 Some apps output audio from background processes. For supported browsers such as Safari and Chrome, RecordKit handles this process routing automatically.
 :::
+
+With the Core Audio backend an app that is quit and opened again during the recording is recorded again and the time it was closed is recorded as silence. While it's closed the `applicationClosed` [signal](/guides/logging-and-errors#signals) is raised, so you can let the user know.
