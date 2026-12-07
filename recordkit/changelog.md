@@ -1,5 +1,17 @@
 # Changelog
 
+### 0.106.0
+
+- Raise a `disconnected` signal for an iPhone or iPad that's unplugged during a recording, and `noVideo` when its capture fails while it's still connected, see [Disconnects](/guides/apple-device-recording#disconnects)
+- By default a disconnected iPhone or iPad aborts the recording with `appleDeviceUnavailable`, it isn't recorded again after it reconnects
+- Add the `appleDevice` signal source
+- Fix an abort reporting the error of the failed stop instead of what caused it, like `appleDeviceUnavailable` for an iPhone unplugged right after `prepare()`
+- Swift: Fix the deprecated `appleDeviceStaticOrientation` recording crashing on its first frame
+
+### 0.105.0
+
+- Add `childWindows` to desktop independent window recordings: with `cropToWindowFrame` the window keeps its size when a menu, popover or the Writing Tools button sticks out of it, instead of being scaled down with black bars
+
 ### 0.104.0
 
 - Recordings now survive a crash: media files stay readable up to about the last second, see [Crash Recovery](/guides/crash-recovery)
