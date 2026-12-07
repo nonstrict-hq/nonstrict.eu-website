@@ -74,9 +74,10 @@ Signals let you know about conditions you might want to act on during a recordin
 
 | Signal | Raised when |
 |--------|-------------|
-| `disconnected` | A recorded microphone became unavailable |
+| `disconnected` | A recorded microphone, camera, iPhone or iPad became unavailable |
 | `muted` | A microphone is muted |
 | `noAudio` | Only silence was received for the last 10 seconds |
+| `noVideo` | A camera, iPhone or iPad stopped delivering video while still connected |
 | `applicationClosed` | An app you record the audio of was quit |
 | `lowDiskSpace` | Free disk space dropped below 150 MB |
 | `insufficientDiskSpace` | Free disk space dropped below 100 MB, too little to keep recording safely |
