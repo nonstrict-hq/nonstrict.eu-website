@@ -104,7 +104,9 @@ recorder.onSignalsChanged = (signals) => {
 ```
 :::
 
-When the device's capture fails while it's still connected, RecordKit raises `noVideo` instead. By default the recording continues, but nothing more is recorded from the device.
+When the device's capture fails while it's still connected, RecordKit raises `captureFailed` instead. Nothing more is recorded from the device, so by default this also aborts the recording with an `appleDeviceUnavailable` error.
+
+When the device's screen is turned off during the recording, for example by locking it with the side button, it sends no video until the screen is on again. After `noVideoDuration` (10 seconds by default) RecordKit raises `noVideo`, cleared by the next frame. By default the recording continues.
 
 ## Rotation Metadata
 

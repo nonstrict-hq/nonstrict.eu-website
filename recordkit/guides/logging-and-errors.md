@@ -77,14 +77,15 @@ Signals let you know about conditions you might want to act on during a recordin
 | `disconnected` | A recorded microphone, camera, iPhone or iPad became unavailable |
 | `muted` | A microphone is muted |
 | `noAudio` | Only silence was received for the last 10 seconds |
-| `noVideo` | A camera, iPhone or iPad stopped delivering video while still connected |
+| `captureFailed` | Capturing a microphone, camera, iPhone or iPad failed while it's still connected |
+| `noVideo` | A camera, iPhone or iPad delivered no video for the last 10 seconds |
 | `applicationClosed` | An app you record the audio of was quit |
 | `lowDiskSpace` | Free disk space dropped below 150 MB |
 | `insufficientDiskSpace` | Free disk space dropped below 100 MB, too little to keep recording safely |
 
 Your handler receives all signals that are active at that moment, every time that list changes. A signal stays in the list for as long as its condition holds, an empty list means everything is fine again.
 
-The handler also decides whether the recording continues: return `.continueRecording` (`'continue'` in Electron) to keep recording or `.abortRecording` (`'abort'`) to end it through the abort handler. Return right away; to ask the user first, keep recording and call `stop()` once they decided. Without a handler, or when your Electron `onSignalsChanged` returns nothing, the recording is aborted on `disconnected` and `insufficientDiskSpace` and continues on all other signals.
+The handler also decides whether the recording continues: return `.continueRecording` (`'continue'` in Electron) to keep recording or `.abortRecording` (`'abort'`) to end it through the abort handler. Return right away; to ask the user first, keep recording and call `stop()` once they decided. Without a handler, or when your Electron `onSignalsChanged` returns nothing, the recording is aborted on `disconnected`, `captureFailed` and `insufficientDiskSpace` and continues on all other signals.
 
 ::: code-group
 ```swift [Swift]

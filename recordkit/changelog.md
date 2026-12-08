@@ -1,5 +1,12 @@
 # Changelog
 
+### 0.107.0
+
+- Add the `captureFailed` signal: raised when the capture of a microphone, camera, iPhone or iPad fails while it's still connected, by default it aborts the recording with the source's unavailable error, see [Signals](/guides/logging-and-errors#signals)
+- `noVideo` is no longer raised for a failed capture, it's now raised when a camera, iPhone or iPad delivers no video for `noVideoDuration`, for example an iPhone whose screen is locked
+- Add `noVideoDuration` to the recorder settings, 10 seconds by default
+- A camera, iPhone or iPad that is unplugged now always raises `disconnected`, never a capture failure
+
 ### 0.106.0
 
 - Raise a `disconnected` signal for an iPhone or iPad that's unplugged during a recording, and `noVideo` when its capture fails while it's still connected, see [Disconnects](/guides/apple-device-recording#disconnects)
