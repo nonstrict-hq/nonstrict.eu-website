@@ -26,7 +26,7 @@ env:
 jobs:
   # Build job
   build:
-    runs-on: self-hosted
+    runs-on: [self-hosted, macOS]
     steps:
       - uses: actions/checkout@v6
         with:
