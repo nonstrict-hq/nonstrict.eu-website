@@ -68,6 +68,10 @@ const result = await recorder.stop()
 ```
 :::
 
+## Disconnects
+
+An unplugged device raises the `disconnected` [signal](/guides/logging-and-errors#signals) and a failed capture raises `captureFailed`. A device isn't recorded again after it reconnects, so by default both abort the recording with `appleDeviceUnavailable`. A locked device sends no video and raises `noVideo`.
+
 ## Rotation Metadata
 
 When the device rotates during recording, RecordKit writes the rotated video frames to the video file and records each rotation change in a companion metadata file. This enables players to animate rotation transitions during playback.

@@ -1,5 +1,21 @@
 # Changelog
 
+### 0.107.0
+
+- Add the `captureFailed` signal, it aborts the recording by default
+- `noVideo` is now raised after `noVideoDuration` without video, instead of on a failed capture
+- Add the `noVideoDuration` setting
+
+### 0.106.0
+
+- Add `disconnected` and `noVideo` signals for iPhones and iPads, see [Disconnects](/guides/apple-device-recording#disconnects)
+- Fix an abort reporting the error of the failed stop instead of its cause
+- Swift: Fix the deprecated `appleDeviceStaticOrientation` recording crashing on its first frame
+
+### 0.105.0
+
+- Add `childWindows: cropToWindowFrame` to window recordings, so a menu sticking out doesn't shrink the window
+
 ### 0.104.0
 
 - Recordings now survive a crash: media files stay readable up to about the last second, see [Crash Recovery](/guides/crash-recovery)
