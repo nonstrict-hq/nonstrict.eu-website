@@ -2,22 +2,19 @@
 
 ### 0.107.0
 
-- Add the `captureFailed` signal: raised when the capture of a microphone, camera, iPhone or iPad fails while it's still connected, by default it aborts the recording with the source's unavailable error, see [Signals](/guides/logging-and-errors#signals)
-- `noVideo` is no longer raised for a failed capture, it's now raised when a camera, iPhone or iPad delivers no video for `noVideoDuration`, for example an iPhone whose screen is locked
-- Add `noVideoDuration` to the recorder settings, 10 seconds by default
-- A camera, iPhone or iPad that is unplugged now always raises `disconnected`, never a capture failure
+- Add the `captureFailed` signal, it aborts the recording by default
+- `noVideo` is now raised after `noVideoDuration` without video, instead of on a failed capture
+- Add the `noVideoDuration` setting
 
 ### 0.106.0
 
-- Raise a `disconnected` signal for an iPhone or iPad that's unplugged during a recording, and `noVideo` when its capture fails while it's still connected, see [Disconnects](/guides/apple-device-recording#disconnects)
-- By default a disconnected iPhone or iPad aborts the recording with `appleDeviceUnavailable`, it isn't recorded again after it reconnects
-- Add the `appleDevice` signal source
-- Fix an abort reporting the error of the failed stop instead of what caused it, like `appleDeviceUnavailable` for an iPhone unplugged right after `prepare()`
+- Add `disconnected` and `noVideo` signals for iPhones and iPads, see [Disconnects](/guides/apple-device-recording#disconnects)
+- Fix an abort reporting the error of the failed stop instead of its cause
 - Swift: Fix the deprecated `appleDeviceStaticOrientation` recording crashing on its first frame
 
 ### 0.105.0
 
-- Add `childWindows` to desktop independent window recordings: with `cropToWindowFrame` the window keeps its size when a menu, popover or the Writing Tools button sticks out of it, instead of being scaled down with black bars
+- Add `childWindows: cropToWindowFrame` to window recordings, so a menu sticking out doesn't shrink the window
 
 ### 0.104.0
 
