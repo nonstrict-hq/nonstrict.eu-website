@@ -1,5 +1,10 @@
 # Changelog
 
+### 0.108.0
+
+- Fix echo cancellation removing your own voice when the microphone is routed through a virtual device, such as LadioCast forwarding a mic into BlackHole
+- Echo cancellation now follows apps that start playing or switch output devices during a recording
+
 ### 0.107.0
 
 - Add the `captureFailed` signal, it aborts the recording by default
